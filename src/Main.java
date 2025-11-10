@@ -13,17 +13,20 @@ public class Main {
         System.out.print("Enter the loan amount(in millions): ");
         int amount = scanner.nextInt();
 
+
         System.out.print("Anunual profit percentage? ");
-        double annualProfit = scanner.nextDouble();
+        double annualProfit =  scanner.nextDouble();
         double monthlyProfit = annualProfit / MONTHS / PERCENTAGE;
 
         System.out.print("How many years is the repayment? ");
         int refund = scanner.nextInt();
-        int installments = refund * MONTHS;
+        int installments = refund * MONTHS ;
 
-        double parentheses = Math.pow((1 + monthlyProfit), installments);
+        
+        double parentheses = Math.pow( (1 + monthlyProfit) , installments);
 
-        double everyInstallment = amount
+        double everyInstallment =
+                amount
                 * monthlyProfit * parentheses
                 / (parentheses - 1);
 
